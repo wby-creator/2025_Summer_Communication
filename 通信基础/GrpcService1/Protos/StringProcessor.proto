@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option csharp_namespace = "StringProcessor";
+package stringprocessor;
+
+// 单个字符串处理请求
+message StringRequest {
+	string input = 1;
+	enum Operation {
+		UPPER = 0;
+		LOWER = 1;
+		REVERSE = 2;
+	}
+	Operation op = 2;
+}
+
+// 批量请求
+message BatchStringRequest {
+	repeated StringRequest requests = 1;
+}
+
+// 处理结果响应
+message StringResponse {
+	string result = 1;
+}
+
+// 批量处理
+service StringProcess {
+	rpc ProcessStrings(BatchStringRequest) returns (StringResponse);
+}
